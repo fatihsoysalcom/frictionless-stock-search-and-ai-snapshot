@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frictionless Stock Search & AI Snapshot</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-p-8 font-sans">
+    <div class="max-w-xl mx-auto mt-12 p-6 bg-slate-800 rounded-xl shadow-2xl border border-slate-700">
+        <h1 class="text-2xl font-bold mb-2 text-indigo-400">Quick Research Break</h1>
+        <p class="text-slate-400 text-sm mb-6">Instant stock ticker check and zero-login AI summary simulation.</p>
+        
+        <!-- Search Form (No login wall required) -->
+        <div class="flex gap-2 mb-6">
+            <input type="text" id="tickerInput" placeholder="Enter Ticker (e.g. AAPL, TSLA)" 
+                class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-indigo-500 uppercase font-mono">
+            <button onclick="handleSearch()" 
+                class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2 rounded-lg font-medium transition cursor-pointer">
+                Analyze
+            </button>
+        </div>
+
+        <!-- Results Area -->
+        <div id="resultArea" class="hidden space-y-4">
+            <div class="p-4 bg-slate-900/50 rounded-lg border border-slate-700">
+                <div class="flex justify-between items-center mb-2">
+                    <span id="resTicker" class="font-mono font-bold text-lg text-emerald-400"></span>
+                    <span id="resPrice" class="font-mono text-xl font-semibold"></span>
+                </div>
+                <p id="resTime" class="text-xs text-slate-500"></p>
+            </div>
+
+            <!-- Simulated AI Instant Insight -->
+            <div class="p-4 bg-indigo-950/30 rounded-lg border border-indigo-900/50">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-1">AI Quick Snapshot</h3>
+                <p id="resAiSummary" class="text-sm text-slate-300 italic"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulated public endpoints for quick research breaks without auth
+        function handleSearch() {
+            const ticker = document.getElementById('tickerInput').value.trim().toUpperCase();
+            const resultArea = document.getElementById('resultArea');
+            
+            if (!ticker) return;
+
+            // Mocked financial & AI processing data layer
+            const mockData = {
+                'AAPL': { price: '$189.43', summary: 'Apple shows steady momentum driven by robust services revenue and stable hardware demand during the current quarter.' },
+                'TSLA': { price: '$175.22', summary: 'Tesla experiences high volatility with recent pricing strategy shifts and increased competition in the EV market.' },
+                'GOOGL': { price: '$152.80', summary: 'Alphabet maintains strong ad revenue growth alongside aggressive cloud infrastructure and AI integration milestones.' }
+            };
+
+            const data = mockData[ticker] || { 
+                price: '$' + (Math.random() * 200 + 50).toFixed(2), 
+                summary: `Simulated live telemetry analysis for ${ticker}: General market sentiment remains neutral with average volume levels.` 
+            };
+
+            // Render results instantly
+            document.getElementById('resTicker').innerText = ticker;
+            document.getElementById('resPrice').innerText = data.price;
+            document.getElementById('resTime').innerText = 'Last updated: ' + new Date().toLocaleTimeString();
+            document.getElementById('resAiSummary').innerText = `"${data.summary}"`;
+            
+            resultArea.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
